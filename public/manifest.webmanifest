@@ -1,0 +1,19 @@
+{
+  "name": "Shruti",
+  "short_name": "Shruti",
+  "description": "Live Carnatic swara (Sa Re Ga Ma Pa Da Ni) pitch detector",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf8f5",
+  "theme_color": "#d97706",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

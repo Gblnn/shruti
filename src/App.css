@@ -1,0 +1,403 @@
+.app {
+  flex: 1;
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 20px 18px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-h);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.status-pill.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: transparent;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-pill.active .status-dot {
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+.shruti-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.shruti-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.shruti-select {
+  appearance: none;
+  background: var(--surface);
+  color: var(--text-h);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.shruti-select:focus-visible,
+.shruti-select:hover {
+  border-color: var(--accent);
+}
+
+/* Main Swara Card */
+.stage {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 28px 22px 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.swara-box {
+  position: relative;
+  min-height: 132px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.sthayi-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.sthayi-dot.visible {
+  opacity: 1;
+}
+
+.swara-main {
+  font-size: clamp(4.2rem, 16vw, 5.75rem);
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--text-h);
+  margin: 4px 0;
+  transition: color 0.15s ease;
+}
+
+.swara-main.idle {
+  color: var(--text);
+  opacity: 0.35;
+}
+
+.swara-main.in-tune {
+  color: var(--in-tune);
+}
+
+.swara-meta {
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.swara-fullname {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.swara-sub {
+  font-size: 0.85rem;
+  font-family: var(--mono);
+  color: var(--text);
+}
+
+.swara-hint {
+  font-size: 0.95rem;
+  color: var(--text);
+  max-width: 28ch;
+  line-height: 1.45;
+}
+
+/* Cents Meter */
+.meter-wrap {
+  width: 100%;
+  max-width: 340px;
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.meter-track {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  overflow: visible;
+}
+
+.meter-center {
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: var(--border);
+  transform: translateX(-50%);
+}
+
+.meter-needle {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translate(-50%, -50%);
+  transition: left 0.08s linear, background-color 0.15s ease, opacity 0.15s ease;
+  box-shadow: 0 0 0 3px var(--surface);
+}
+
+.meter-needle.in-tune {
+  background: var(--in-tune);
+}
+
+.meter-needle.hidden {
+  opacity: 0;
+}
+
+.meter-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-family: var(--mono);
+  color: var(--text);
+}
+
+.cents-readout {
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.cents-readout.in-tune {
+  color: var(--in-tune);
+}
+
+/* Live Note Trail */
+.trail-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.trail-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+.trail-clear {
+  background: none;
+  border: none;
+  padding: 2px 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.trail-clear:hover {
+  color: var(--text-h);
+  background: var(--surface-muted);
+}
+
+.trail-list {
+  min-height: 46px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.trail-list::-webkit-scrollbar {
+  display: none;
+}
+
+.trail-empty {
+  font-size: 0.85rem;
+  color: var(--text);
+  opacity: 0.7;
+  margin: 0 auto;
+}
+
+.trail-chip {
+  flex-shrink: 0;
+  padding: 5px 11px;
+  border-radius: 10px;
+  background: var(--surface-muted);
+  color: var(--text-h);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+
+.trail-chip.latest {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: transparent;
+}
+
+/* Error Banner */
+.error-banner {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.level-bar-track {
+  width: 100%;
+  max-width: 240px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  overflow: hidden;
+}
+
+.level-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.06s linear;
+}
+
+.mic-button {
+  width: 100%;
+  padding: 15px 24px;
+  border: none;
+  border-radius: 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--accent);
+  color: #fff;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.mic-button:hover {
+  background: var(--accent-hover);
+}
+
+.mic-button:active {
+  transform: scale(0.99);
+}
+
+.mic-button.listening {
+  background: var(--surface);
+  color: var(--text-h);
+  border: 1px solid var(--border);
+}
+
+.mic-button.listening:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
